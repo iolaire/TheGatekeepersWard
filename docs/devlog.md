@@ -3,6 +3,12 @@
 Running notes from the build. Newest entries at the top.
 
 ---
+## 2026-11-26 (15:05 UTC) — Day 22: Chrome's local network prompt, and seven more TCC services
+**iolaire (pairing with Kiro)**
+The Ward did not show a HUD for Chrome's "Allow “Google Chrome” to find devices on local networks?" prompt. With the prompt on screen (Chrome PID 95266), the unified log was searched for "local network" and `kTCCServiceLocalNetwork`, and the networking daemons (`mDNSResponder`, `nehelper`, `networkserviceproxy`, `symptomsd`) were checked for Chrome. Nothing matched. Local network permission is enforced by the networking stack, not `tccd`, so the `com.apple.TCC` stream the watcher reads never carries it. Which process does log it was not found, and Little Snitch was installed on this Mac, so its log may differ from a stock system. It stays out of scope, to be listed as a known limit in the README.
+
+The same log did show Chrome's `tccd` requests for `ListenEvent`, `PostEvent`, `BluetoothAlways`, `AudioCapture` and `DeveloperTool`, which the app labelled "Unknown Vault". `TCCService` now has cases for those five plus `Accessibility` and `SystemPolicyAllFiles` (Full Disk Access), with vault names (Input Watchtower, Phantom Hands, Bluetooth Beacon, Echo Chamber, Forge Gate, Control Tower, Great Vault) and plain-language headlines. Bluetooth and audio capture also read their `Info.plist` usage descriptions. The vault names are our own; steering §7 has none for these. Build passes and the 169 existing tests pass. No new tests were added, and none of the new cases has been seen as a real prompt. Some of these services may be approved or denied by `tccd` without a prompt, and the watcher only reacts to `AUTHREQ_PROMPTING`.
+---
 ## 2026-11-23 (15:50 UTC) — Day 19: Kiro write-up, README fixes and spec task cleanup
 
 **iolaire (pairing with Kiro)**

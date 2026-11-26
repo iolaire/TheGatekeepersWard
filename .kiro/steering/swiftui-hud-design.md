@@ -220,6 +220,13 @@ These are the canonical strings. Do not paraphrase them in code.
 | Service: Contacts | "Contacts Registry" |
 | Service: Camera | "Seeing-Glass" |
 | Service: Microphone | "Voice Chamber" |
+| Service: Input Monitoring | "Input Watchtower" |
+| Service: Post keyboard/mouse events | "Phantom Hands" |
+| Service: Bluetooth | "Bluetooth Beacon" |
+| Service: System audio | "Echo Chamber" |
+| Service: Developer tools | "Forge Gate" |
+| Service: Accessibility | "Control Tower" |
+| Service: Full Disk Access | "Great Vault" |
 | Service: unknown | "Unknown Vault" |
 
 Note: the Allow / Deny buttons are informational labels only — we do not and

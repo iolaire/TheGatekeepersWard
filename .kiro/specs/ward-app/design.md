@@ -58,7 +58,7 @@ Design principles from `.kiro/steering/project.md`:
 | C | any `kTCCService*` token | service only |
 | none | valid JSON, no token | `.unknown(message)` |
 
-Regexes use Swift `#/.../#` literals. `TCCService` has eleven named cases plus `.unknown(String)`.
+Regexes use Swift `#/.../#` literals. `TCCService` has eighteen named cases plus `.unknown(String)`. The newest seven (`listenEvent`, `postEvent`, `bluetoothAlways`, `audioCapture`, `developerTool`, `accessibility`, `allFiles`) were added on 2026-11-26 after Chrome's requests showed as "Unknown Vault".
 
 **TCCRequestCorrelator** (struct). On macOS 27 the `AUTHREQ_PROMPTING` line names only the responsible app. The child that actually asks appears in an earlier `AUTHREQ_ATTRIBUTION` line with the same `msgID`:
 - `ingest(_ line)` remembers `TCCAttribution(messageID, accessingPID, responsiblePID?)`. The accessing block is preferred; the requesting block is the fallback.
@@ -187,3 +187,4 @@ These came out of the review. Items 1, 2, 5 (partly), 6 and 9 are fixed; the res
 8. **Menu times** ("2 min ago") refresh only when the menu is rebuilt.
 9. ~~**Test environment.**~~ Fixed: `Package.swift` passes the Command Line Tools plugin path only if the file exists, and the root-owned process test is skipped when the tests run as root.
 10. **Palette.** Spectral Ectoplasm secondary `#C7D2FE` is unused and the header uses an emoji.
+11. **Local network prompts are not detected.** Chrome's "find devices on local networks" prompt is raised by the networking stack. No `kTCCServiceLocalNetwork` or other line for it appears in the `com.apple.TCC` stream or in `mDNSResponder`, `nehelper`, `networkserviceproxy` or `symptomsd` (checked 2026-11-26 with the prompt on screen). Covering it needs a different trigger, which has not been found.

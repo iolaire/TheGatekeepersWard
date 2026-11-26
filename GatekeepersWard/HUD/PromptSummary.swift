@@ -41,6 +41,13 @@ enum PromptSummary {
         case .microphone: return "your microphone"
         case .appleEvents: return "another app"
         case .screenCapture: return "your screen"
+        case .listenEvent: return "keyboard and mouse input from other apps"
+        case .postEvent: return "keyboard and mouse control of other apps"
+        case .bluetoothAlways: return "Bluetooth"
+        case .audioCapture: return "system audio"
+        case .developerTool: return "developer tools"
+        case .accessibility: return "your Mac's Accessibility controls"
+        case .allFiles: return "all files on your Mac"
         case .unknown: return "a protected part of your Mac"
         }
     }
@@ -59,6 +66,13 @@ enum PromptSummary {
         case .microphone: return ["NSMicrophoneUsageDescription"]
         case .appleEvents: return ["NSAppleEventsUsageDescription"]
         case .screenCapture: return ["NSScreenCaptureDescription"]
+        case .listenEvent: return []
+        case .postEvent: return []
+        case .bluetoothAlways: return ["NSBluetoothAlwaysUsageDescription"]
+        case .audioCapture: return ["NSAudioCaptureUsageDescription"]
+        case .developerTool: return []
+        case .accessibility: return []
+        case .allFiles: return []
         case .unknown: return []
         }
     }

@@ -24,6 +24,20 @@ enum TCCService: Equatable {
     case camera
     /// `kTCCServiceScreenCapture` — Screen and system audio recording.
     case screenCapture
+    /// `kTCCServiceListenEvent` — Input Monitoring.
+    case listenEvent
+    /// `kTCCServicePostEvent` — synthetic keyboard and mouse events.
+    case postEvent
+    /// `kTCCServiceBluetoothAlways` — Bluetooth access.
+    case bluetoothAlways
+    /// `kTCCServiceAudioCapture` — system audio recording.
+    case audioCapture
+    /// `kTCCServiceDeveloperTool` — developer tool access.
+    case developerTool
+    /// `kTCCServiceAccessibility` — Accessibility control.
+    case accessibility
+    /// `kTCCServiceSystemPolicyAllFiles` — Full Disk Access.
+    case allFiles
     /// Any other service key; the raw key is preserved, never dropped.
     case unknown(String)
 
@@ -47,6 +61,13 @@ enum TCCService: Equatable {
         case "kTCCServicePhotos": self = .photos
         case "kTCCServiceCamera": self = .camera
         case "kTCCServiceScreenCapture": self = .screenCapture
+        case "kTCCServiceListenEvent": self = .listenEvent
+        case "kTCCServicePostEvent": self = .postEvent
+        case "kTCCServiceBluetoothAlways": self = .bluetoothAlways
+        case "kTCCServiceAudioCapture": self = .audioCapture
+        case "kTCCServiceDeveloperTool": self = .developerTool
+        case "kTCCServiceAccessibility": self = .accessibility
+        case "kTCCServiceSystemPolicyAllFiles": self = .allFiles
         default: self = .unknown(rawKey)
         }
     }
@@ -65,6 +86,13 @@ enum TCCService: Equatable {
         case .photos: return "kTCCServicePhotos"
         case .camera: return "kTCCServiceCamera"
         case .screenCapture: return "kTCCServiceScreenCapture"
+        case .listenEvent: return "kTCCServiceListenEvent"
+        case .postEvent: return "kTCCServicePostEvent"
+        case .bluetoothAlways: return "kTCCServiceBluetoothAlways"
+        case .audioCapture: return "kTCCServiceAudioCapture"
+        case .developerTool: return "kTCCServiceDeveloperTool"
+        case .accessibility: return "kTCCServiceAccessibility"
+        case .allFiles: return "kTCCServiceSystemPolicyAllFiles"
         case .unknown(let key): return key
         }
     }

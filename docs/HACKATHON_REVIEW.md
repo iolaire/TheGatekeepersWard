@@ -3,7 +3,7 @@
 Review date: 2026-11-23 (UTC)
 Days until deadline (Dec 4, 2026 2:00 PM PT): 11
 
-Scope: `main` at `f65aad6`, in sync with `origin/main`. Verified in this run: `swift build` completes (only Sendable warnings in `WardTrigger`), `swift test` passes (169 tests in 23 suites), `gh repo view` reports PUBLIC with `apache-2.0` detected, `git ls-files .kiro` lists the committed tree. Not verified: the video on YouTube (none exists), that the hooks fire inside Kiro IDE, behavior on any macOS other than 27.x.
+Scope: `main` at `e56ccc4` (re-run on 2026-11-23, working tree clean, in sync with `origin/main`). Verified in this run: `swift build` completes (only Sendable warnings in `WardTrigger`), `swift test` passes (169 tests in 23 suites), `gh repo view` reports PUBLIC with `apache-2.0` detected, `git ls-files .kiro` lists the committed tree. Not verified: the video on YouTube (none exists), that the hooks fire inside Kiro IDE, behavior on any macOS other than 27.x.
 
 ## Overall Score: 37/50
 
@@ -32,7 +32,7 @@ The product and the Kiro process are strong. The score is held down by submissio
 | Source, assets, build and run instructions | Pass, with gaps | README Quick Start: `swift build`, `swift test`, `scripts/run_ward.sh`. `swift build` and `swift test` succeed here. No clean-Mac first-run section. MCP venv setup now documented in the README (section "Optional: the Darwin docs MCP server") |
 | Built in Submission Period | Pass | First commit 2026-11-05, 56 commits (45 iolaire, 11 Dharshaneshwaran), none before Oct 30. No pre-existing code to disclose |
 | Runs as depicted | Partly verified | Tests pass. Real captures in `docs/demo/assets/deepseek-harness/` and `qoder/`. Only macOS 27.x is evidenced; README claims macOS 13+. `ward-app/tasks.md` has 5 unchecked tasks and `hud-plain-language-copy/tasks.md` has 1 |
-| Demo video: under 3 min, public YouTube, on a Mac, no copyrighted music or third-party trademarks | **Not met yet** | `docs/demo/remotion/out/gatekeepers-ward-demo.mp4` is 2:30 and `...-draft.mp4` is 2:53, both under 3:00. Narration is macOS `say` and no music is used. No YouTube URL exists anywhere. The video shows "DeepSeek Harness" and "Qoder" windows; the team treats these as brief nominative samples with a disclaimer (README, `NOTICE`, `docs/ai-asset-licensing.md`). Add the same line to the video end card |
+| Demo video: under 3 min, public YouTube, on a Mac, no copyrighted music or third-party trademarks | **Not met yet** | `docs/demo/remotion/out/gatekeepers-ward-demo.mp4` is 2:53 (172.7 s) and `...-draft.mp4` is 2:30 (150.2 s), both under 3:00. The `out/` folder is gitignored, so judges cannot see either file from the repo. Narration is macOS `say` and no music is used. No YouTube URL exists anywhere. The video shows "DeepSeek Harness" and "Qoder" windows; the team treats these as brief nominative samples with a disclaimer (README, `NOTICE`, `docs/ai-asset-licensing.md`). Add the same line to the video end card |
 | Text description of features | Partly | README covers features well. No Devpost text drafted in the repo |
 | Write-up on how Kiro was used | Pass (repo) | `docs/KIRO_USAGE.md` answers each question in the rules, linked from the README. It still needs to be pasted into or linked from the Devpost form |
 | Category selected | Pass | Frankenstein, reasoned in README, `docs/pitch.md`, devlog 2026-11-09 |
@@ -62,7 +62,7 @@ The product and the Kiro process are strong. The score is held down by submissio
 | Kiro feature | Present? | Evidence | Gap |
 |---|---|---|---|
 | Specs | Yes, 7 | `.kiro/specs/{ward-trigger,ward-app,castle-keep-visual-theme,hud-placement-and-menubar-theme,hud-plain-language-copy,permission-capture-framework,darwin-tcc-mcp-server}`, each with requirements, design, tasks. 295 of 301 tasks ticked. Specs map to commits (`d46f055` ward-app spec; `a63efa2` plain-language spec, then `e17fdc1` and `2c548c5` implementation) | `ward-app` has 5 unticked lines (one deferred follow-up group, reasons recorded); `hud-plain-language-copy` is complete. Spec-vs-vibe observation is in `docs/KIRO_USAGE.md` |
-| Steering | Yes, 9 | `.kiro/steering/` covers Darwin interop, memory safety, log parsing, security boundaries, HUD design, testing, coding standards, MCP usage. Visible effect: no force-unwraps found in `GatekeepersWard/`, largest file 301 lines, `///` docs present, `NSPanel` non-activating test passes | Inclusion modes (always, fileMatch, manual) are not described anywhere |
+| Steering | Yes, 9 | `.kiro/steering/` covers Darwin interop, memory safety, log parsing, security boundaries, HUD design, testing, coding standards, MCP usage. Visible effect: no force-unwraps found in `GatekeepersWard/`, largest file 301 lines, `///` docs present, `NSPanel` non-activating test passes | Inclusion modes are used (7 files `auto`, 1 `manual`, `project.md` has no front matter) but not explained anywhere; `docs/KIRO_USAGE.md` is the place to add it |
 | Hooks | Yes, 6 | `.kiro/hooks/*.json`: build-test gate (PostTaskExec), palette check and standards lint (PostFileSave, command), raw-pointer review (PostFileSave, agent), security guard (PreToolUse, agent), spec-first nudge (UserPromptSubmit, agent). Scripts in `scripts/hooks/`. The spec-first nudge and the security guard both fired during this review session | No log or devlog entry showing a file-save hook catching a real problem. The security guard's description still carries a "Migration note: confirm it covers the tools you meant" |
 | MCP | Yes, 1 custom | `.kiro/tools/mcp_darwin_server.py` with header search, struct parser, TCC service registry, 6 Python test files; `darwin-tcc-docs` in `.kiro/settings/mcp.json` | Story of what it changed in the Swift code is thin. venv setup is missing from the README, so judges cannot start it |
 | Property-based testing | Yes, partly | Seeded random-input tests on the `KERN_PROCARGS2` parser (`ParseProcArgsBufferTests`) and the NDJSON parser (`TCCEventParserTests`), plus placement and alert-matching properties. Python side uses Hypothesis. Devlog records bugs found (badge placement, `kTCCService` prefix) | The Swift tests use a hand-rolled seeded RNG, with no shrinking and no PBT library. A judge may read them as randomized unit tests. `tooShortBufferReturnsNil` (line 46 of `ParseProcArgsBufferTests.swift`) uses an unseeded `UInt8.random`, so it is not reproducible |
@@ -79,7 +79,7 @@ The product and the Kiro process are strong. The score is held down by submissio
 
 **Areas for improvement**
 1. Write the Kiro write-up (`docs/KIRO_USAGE.md` or the Devpost field). Answer each rules question in two or three sentences with a file path. About 1.5 hours, +1 to +1.5. This is the largest single gain.
-2. Seed the unseeded random test at `ParseProcArgsBufferTests.swift:46`, and either add a shrinking PBT library (SwiftCheck) or say plainly that the Swift tests use seeded generators. 30 to 60 minutes, +0.25.
+2. Seed the unseeded random test at `ParseProcArgsBufferTests.swift:46` (still unseeded in `e56ccc4`), and either add a shrinking PBT library (SwiftCheck) or say plainly that the Swift tests use seeded generators. 30 to 60 minutes, +0.25.
 3. Add the MCP venv setup to the README Quick Start (3 commands), and one paragraph on what the MCP server answered during development. 20 minutes, +0.25.
 4. ~~Close or annotate the 6 open tasks.~~ Done: 1 ticked, the rest annotated as deferred.
 5. Record one hook catching a real problem (screenshot or devlog line). 20 minutes.
@@ -112,14 +112,14 @@ The product and the Kiro process are strong. The score is held down by submissio
 
 ### Presentation (4.5/10)
 
-**Justification.** Observable: a 2:30 Remotion video built from real captures, a timed voiceover script, a strong README with before/after tables, `docs/pitch.md`, and a public devlog. Not observable: a YouTube upload, a Devpost description, a Kiro write-up. A synthetic `say` voice and scripted scenes may read as less personal than a live screen recording, and the rules ask whether the video shows the project working end to end. The README itself calls the video a "scripted draft".
+**Justification.** Observable: a 2:53 Remotion video (under the limit by 7 seconds, so any added segment must replace existing time) built from real captures, a timed voiceover script, a strong README with before/after tables, `docs/pitch.md`, and a public devlog. Not observable: a YouTube upload, a Devpost description, a Kiro write-up. A synthetic `say` voice and scripted scenes may read as less personal than a live screen recording, and the rules ask whether the video shows the project working end to end. The README itself calls the video a "scripted draft (about 2:47)", which no longer matches the 2:53 render.
 
 **Strengths**
 - Copy is plain and specific; README leads with the problem and the audience.
 - Real captures are used instead of mock-ups.
 
 **Areas for improvement**
-1. Upload the final video to YouTube as public, and add the link to the README. 30 minutes, +1.5 to +2 (it is a requirement and the base for this score).
+1. Upload the final video to YouTube as public, add the link to the README, and correct the README's "about 2:47" length. 30 minutes, +1.5 to +2 (it is a requirement and the base for this score).
 2. Make sure the video includes a live segment: real TCC prompt and HUD side by side on one screen, then a short `.kiro` walkthrough (specs, steering, hooks, MCP). 2 to 3 hours, +1.
 3. Draft the Devpost text (problem, audience, features, how Kiro was used), reusing README text. 1 hour, +0.5.
 4. Put the third-party-names line on the end card. 5 minutes.

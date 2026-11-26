@@ -63,6 +63,13 @@ extension TCCService {
         case .photos: return "Portrait Gallery"
         case .screenCapture: return "Scrying Mirror"
         case .appleEvents: return "Automation Vault"
+        case .listenEvent: return "Input Watchtower"
+        case .postEvent: return "Phantom Hands"
+        case .bluetoothAlways: return "Bluetooth Beacon"
+        case .audioCapture: return "Echo Chamber"
+        case .developerTool: return "Forge Gate"
+        case .accessibility: return "Control Tower"
+        case .allFiles: return "Great Vault"
         case .unknown: return "Unknown Vault"
         }
     }

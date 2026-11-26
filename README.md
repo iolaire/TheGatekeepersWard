@@ -158,6 +158,10 @@ The Ward uses a different window. While a permission dialog is open, `tccd` does
 
 If the process has already exited, the HUD shows partial information with a note.
 
+### Known limits
+- **Only `tccd` prompts are covered.** The Ward reads the `com.apple.TCC` log stream. Prompts raised elsewhere in macOS do not appear there. Chrome's "find devices on local networks" prompt is one: the networking stack raises it, and no `tccd` line is written, so there is no HUD for it. Camera, Microphone, Contacts, Documents, Screen Recording, Bluetooth, Input Monitoring, Accessibility, Full Disk Access and the other `tccd` services are covered.
+- **HUD placement** relies on macOS 27.x window owner and layer names, and uses the main display, so on a multi-display Mac it can land on a different screen from Apple's dialog.
+
 ### Agent-agnostic, at the OS boundary
 
 IDE plugins, agent hooks and MCP gateways only see commands that a cooperative, supported agent chooses to route through them. The Ward watches the macOS privacy boundary instead. Cursor, Claude Code, Kiro, DeepSeek Harness, Qoder, a script run by an `npm postinstall`, or an unvetted MCP server: if it triggers a protected-resource prompt, the Ward shows what is behind it.
