@@ -65,14 +65,14 @@ export const Scene03Ward: React.FC<{ frames: number }> = ({ frames }) => {
       </div>
 
       <div style={{ position: "absolute", right: 70, top: 56, width: 640, display: "grid", gap: 14 }}>
-        <Reveal delay={s(5.6)} from="right">
+        <Reveal delay={s(4.6)} from="right">
           <Card style={{ padding: 20 }}>
             <Label>WHAT IT WANTS</Label>
             <div style={{ fontSize: 34, color: theme.amber, fontWeight: 700 }}>Your Desktop folder</div>
             <Mono size={18} color={theme.textDim} style={{ marginTop: 10 }}>kTCCServiceSystemPolicyDesktopFolder</Mono>
           </Card>
         </Reveal>
-        <Reveal delay={s(8.7)} from="right">
+        <Reveal delay={s(7.5)} from="right">
           <Card style={{ padding: 20 }}>
             <Label>WHO STARTED IT, STEP BY STEP</Label>
             <Mono size={22} color={theme.text}>
@@ -83,7 +83,7 @@ export const Scene03Ward: React.FC<{ frames: number }> = ({ frames }) => {
             </Mono>
           </Card>
         </Reveal>
-        <Reveal delay={s(11.8)} from="right">
+        <Reveal delay={s(10.8)} from="right">
           <Card style={{ padding: 20 }}>
             <Label>WHAT IT RUNS, AND WHERE</Label>
             <Mono size={24}>$ ls -1 /Users/iolaire/Desktop</Mono>
@@ -92,7 +92,7 @@ export const Scene03Ward: React.FC<{ frames: number }> = ({ frames }) => {
             </div>
           </Card>
         </Reveal>
-        <Reveal delay={s(18)} from="right">
+        <Reveal delay={s(17.4)} from="right">
           <Card style={{ padding: 20 }} border={theme.crimson}>
             <Label>WARNING SIGNS</Label>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -102,7 +102,7 @@ export const Scene03Ward: React.FC<{ frames: number }> = ({ frames }) => {
             </div>
           </Card>
         </Reveal>
-        <Reveal delay={s(22.1)} from="right">
+        <Reveal delay={s(20.8)} from="right">
           <Card style={{ padding: 20, boxShadow: `0 0 40px ${theme.violet}55` }} border={theme.violet}>
             <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 8 }}>
               <Badge color={theme.violet} size={20}>Informs only</Badge>

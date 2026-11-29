@@ -17,7 +17,7 @@ import { FPS } from "./theme";
  * start/length seconds in MASTER_TIMINGS below.
  */
 export type NarrationMode = "scratch" | "perScene" | "master";
-export const NARRATION_MODE = "scratch" as NarrationMode;
+export const NARRATION_MODE = "perScene" as NarrationMode;
 
 export const MASTER_FILE = "audio/final-narration.wav";
 
@@ -34,8 +34,8 @@ export const MASTER_TIMINGS: Record<string, { start: number; length: number }> =
 };
 
 /** Silence before the voice starts and after it ends, in seconds. */
-export const LEAD_SECONDS = 0.4;
-export const TAIL_SECONDS = 0.8;
+export const LEAD_SECONDS = 0.15;
+export const TAIL_SECONDS = 0.3;
 
 export type SceneTiming = {
   id: string;

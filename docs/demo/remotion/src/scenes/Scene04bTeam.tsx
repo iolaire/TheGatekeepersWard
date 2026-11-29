@@ -58,7 +58,7 @@ export const Scene04bTeam: React.FC<{ frames: number }> = ({ frames }) => {
     <AbsoluteFill style={{ opacity: fade }}>
       <Background accent="violet" />
       <div style={{ position: "absolute", left: 90, top: 56 }}>
-        <Reveal delay={s(0.6)}>
+        <Reveal delay={s(0.3)}>
           <Heading size={60}>Two builders, two time zones</Heading>
         </Reveal>
       </div>
@@ -71,8 +71,8 @@ export const Scene04bTeam: React.FC<{ frames: number }> = ({ frames }) => {
           role="AI, IoT and creative technology developer. 2D and 3D artist."
           linkedin="linkedin.com/in/dharshaneshwaran"
           built="The first working app: menu bar, permission watcher, process inspector and the Ward panel."
-          delay={s(3.5)}
-          builtDelay={s(12.3)}
+          delay={s(3.3)}
+          builtDelay={s(13.4)}
           color={theme.violet}
         />
       </div>
@@ -84,14 +84,14 @@ export const Scene04bTeam: React.FC<{ frames: number }> = ({ frames }) => {
           role="Former Director of Data Science. Now builds with AI-assisted coding tools."
           linkedin="linkedin.com/in/iolaire-mcfadden-240484"
           built="The tests, the real-device captures, and this demo video."
-          delay={s(8.1)}
-          builtDelay={s(14.3)}
+          delay={s(8.9)}
+          builtDelay={s(15.6)}
           color={theme.amber}
         />
       </div>
 
       <Reveal
-        delay={s(17)}
+        delay={s(17.6)}
         style={{ position: "absolute", left: 0, right: 0, bottom: 70, textAlign: "center" }}
       >
         <div

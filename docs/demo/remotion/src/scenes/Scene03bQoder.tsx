@@ -40,14 +40,14 @@ export const Scene03bQoder: React.FC<{ frames: number }> = ({ frames }) => {
         />
       </div>
       <div style={{ position: "absolute", right: 70, top: 200, width: 640, display: "grid", gap: 14 }}>
-        <Reveal delay={s(3.8)} from="right">
+        <Reveal delay={s(3.6)} from="right">
           <Card style={{ padding: 20 }}>
             <Label>WHAT IT WANTS</Label>
             <div style={{ fontSize: 34, color: theme.amber, fontWeight: 700 }}>Your microphone</div>
             <Mono size={18} color={theme.textDim} style={{ marginTop: 10 }}>kTCCServiceMicrophone</Mono>
           </Card>
         </Reveal>
-        <Reveal delay={s(6)} from="right">
+        <Reveal delay={s(6.3)} from="right">
           <Card style={{ padding: 20 }}>
             <Label>WHAT IT RUNS</Label>
             <Mono size={22} color={theme.text}>$ swift-frontend -interpret &hellip;</Mono>
@@ -56,7 +56,7 @@ export const Scene03bQoder: React.FC<{ frames: number }> = ({ frames }) => {
             </div>
           </Card>
         </Reveal>
-        <Reveal delay={s(8.8)} from="right">
+        <Reveal delay={s(11.6)} from="right">
           <Card style={{ padding: 20, boxShadow: `0 0 40px ${theme.violet}55` }} border={theme.violet}>
             <Label>WHO STARTED IT: STILL CLEAR</Label>
             <Mono size={22} color={theme.text}>

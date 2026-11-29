@@ -20,7 +20,7 @@ export const Scene04aInsight: React.FC<{ frames: number }> = ({ frames }) => {
   const frame = useCurrentFrame();
   const fade = useSceneFade(frames);
   const pulse = interpolate(Math.sin(frame / 9), [-1, 1], [0.5, 1]);
-  const bridge = interpolate(frame, [s(22.9), s(24.7)], [0, 1], {
+  const bridge = interpolate(frame, [s(25.8), s(27.4)], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -28,14 +28,14 @@ export const Scene04aInsight: React.FC<{ frames: number }> = ({ frames }) => {
     <AbsoluteFill style={{ opacity: fade }}>
       <Background accent="amber" />
       <div style={{ position: "absolute", left: 90, top: 56 }}>
-        <Reveal delay={s(0.6)}>
+        <Reveal delay={s(0.4)}>
           <Heading size={60}>The insight</Heading>
         </Reveal>
       </div>
 
       {/* Two worlds */}
       <div style={{ position: "absolute", left: 90, top: 170, width: 720 }}>
-        <Reveal delay={s(2)} from="left">
+        <Reveal delay={s(2.2)} from="left">
           <Card border={theme.amber}>
             <Label color={theme.amber}>COMMAND LINE &middot; where AI helpers work</Label>
             <Mono size={26} color={theme.text}>
@@ -45,7 +45,7 @@ export const Scene04aInsight: React.FC<{ frames: number }> = ({ frames }) => {
         </Reveal>
       </div>
       <div style={{ position: "absolute", right: 90, top: 170, width: 720 }}>
-        <Reveal delay={s(6.3)} from="right">
+        <Reveal delay={s(6.6)} from="right">
           <Card border={theme.violet}>
             <Label color={theme.violet}>THE VISUAL MAC &middot; where you decide</Label>
             <div style={{ fontSize: 28, lineHeight: 1.35 }}>
@@ -69,7 +69,7 @@ export const Scene04aInsight: React.FC<{ frames: number }> = ({ frames }) => {
           textAlign: "center",
         }}
       >
-        <Reveal delay={s(9.2)}>
+        <Reveal delay={s(10.2)}>
           <div style={{ opacity: 0.5 + pulse * 0.5 }}>
             <Badge color={theme.crimson} size={26}>Command lost</Badge>
           </div>
@@ -79,7 +79,7 @@ export const Scene04aInsight: React.FC<{ frames: number }> = ({ frames }) => {
 
       {/* Two routes across the gap */}
       <div style={{ position: "absolute", left: 90, top: 520, width: 860 }}>
-        <Reveal delay={s(11.2)} from="left">
+        <Reveal delay={s(12.3)} from="left">
           <Card border={theme.crimson}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <Label color={theme.crimson}>THE USUAL ROUTE</Label>
@@ -97,7 +97,7 @@ export const Scene04aInsight: React.FC<{ frames: number }> = ({ frames }) => {
         </Reveal>
       </div>
       <div style={{ position: "absolute", right: 90, top: 520, width: 860 }}>
-        <Reveal delay={s(17.4)} from="right">
+        <Reveal delay={s(19.4)} from="right">
           <Card border={theme.violet} style={{ boxShadow: `0 0 ${50 * pulse}px ${theme.violet}66` }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <Label color={theme.violet}>OUR ROUTE</Label>

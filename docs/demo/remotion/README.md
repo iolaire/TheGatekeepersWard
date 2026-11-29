@@ -65,4 +65,3 @@ Keep the total under 3:00. `npm run render` prints the frame count; divide by 30
 - Clip trims: `scripts/prepare-assets.sh` (baseline from 15 s, Ward from 8 s of the source captures). Delete `public/clips/*.mp4` and re-run it to change them.
 - No music and no stock assets. The mascot and gate art are the project's Gemini-generated SVGs from `docs/Planning/Styles/` (see `docs/ai-asset-licensing.md`).
 - The synthetic scratch voice is a draft. If a synthetic voice stays in the final cut, check the contest rules and disclose it.
-- The repo link on the last scene is a placeholder. Edit `src/scenes/Scene05Outro.tsx`.

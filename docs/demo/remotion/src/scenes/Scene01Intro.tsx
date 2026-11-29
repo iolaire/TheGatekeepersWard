@@ -42,18 +42,28 @@ export const Scene01Intro: React.FC<{ frames: number }> = ({ frames }) => {
 
       {/* Right: the problem, revealed in step with the narration */}
       <div style={{ position: "absolute", right: 110, top: 120, width: 800, display: "grid", gap: 22 }}>
-        <Reveal delay={s(3.8)} from="right">
+        <Reveal delay={s(3.9)} from="right">
           <Card border={theme.crimson}>
-            <div style={{ fontSize: 30, lineHeight: 1.35 }}>
-              &ldquo;Some App&rdquo; would like to access files in your Desktop folder.
-            </div>
-            <div style={{ display: "flex", gap: 14, marginTop: 18 }}>
-              <Mono size={26} color={theme.textDim}>Don&rsquo;t Allow</Mono>
-              <Mono size={26} color={theme.text}>Allow</Mono>
+            <div style={{ display: "flex", gap: 24, alignItems: "center" }}>
+              <div style={{ width: 300, height: 260, overflow: "hidden", borderRadius: 14, flexShrink: 0, boxShadow: `0 0 30px ${theme.crimson}55` }}>
+                <Img
+                  src={staticFile("img/baseline_deepseek_harness_desktop_prompt.png")}
+                  style={{ width: 300, transform: "scale(1.6)", transformOrigin: "50% 48%" }}
+                />
+              </div>
+              <div>
+                <div style={{ fontSize: 30, lineHeight: 1.35 }}>
+                  &ldquo;Some App&rdquo; would like to access files in your Desktop folder.
+                </div>
+                <div style={{ display: "flex", gap: 14, marginTop: 18 }}>
+                  <Mono size={26} color={theme.textDim}>Don&rsquo;t Allow</Mono>
+                  <Mono size={26} color={theme.text}>Allow</Mono>
+                </div>
+              </div>
             </div>
           </Card>
         </Reveal>
-        <Reveal delay={s(7.1)} from="right">
+        <Reveal delay={s(7.4)} from="right">
           <Card border={theme.crimson}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span style={{ fontSize: 30 }}>What is it about to do?</span>
@@ -67,7 +77,7 @@ export const Scene01Intro: React.FC<{ frames: number }> = ({ frames }) => {
             </div>
           </Card>
         </Reveal>
-        <Reveal delay={s(17.8)} from="right">
+        <Reveal delay={s(19.1)} from="right">
           <Card border={theme.amber}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span style={{ fontSize: 28 }}>Apple: better controls are coming</span>
@@ -75,7 +85,7 @@ export const Scene01Intro: React.FC<{ frames: number }> = ({ frames }) => {
             </div>
           </Card>
         </Reveal>
-        <Reveal delay={s(22.4)} from="right">
+        <Reveal delay={s(24.6)} from="right">
           <Card border={theme.violet} style={{ boxShadow: `0 0 50px ${theme.violet}55` }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span style={{ fontSize: 28 }}>Gatekeeper&rsquo;s Ward fills the gap</span>

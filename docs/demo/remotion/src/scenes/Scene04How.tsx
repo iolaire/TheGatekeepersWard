@@ -41,24 +41,24 @@ export const Scene04How: React.FC<{ frames: number }> = ({ frames }) => {
       </div>
 
       <div style={{ position: "absolute", left: 90, right: 90, top: 270, display: "flex", gap: 14 }}>
-        <Node delay={s(0.8)} title="A pop-up appears" code="your Mac pauses the app" color={theme.textDim} />
-        <Arrow delay={s(1.8)} />
-        <Node delay={s(3.4)} title="We watch the activity log" code={'log stream\n  com.apple.TCC'} color={theme.violet} />
-        <Arrow delay={s(5.5)} />
-        <Node delay={s(7.3)} title="We read its command" code={"sysctl\n KERN_PROCARGS2"} color={theme.amber} />
-        <Arrow delay={s(9.4)} />
-        <Node delay={s(9.8)} title="We show it beside the pop-up" code="the Ward panel (Fortress HUD)" color={theme.violet} />
+        <Node delay={s(1)} title="A pop-up appears" code="your Mac pauses the app" color={theme.textDim} />
+        <Arrow delay={s(2.4)} />
+        <Node delay={s(3.5)} title="We watch the activity log" code={'log stream\n  com.apple.TCC'} color={theme.violet} />
+        <Arrow delay={s(7.4)} />
+        <Node delay={s(8)} title="We read its command" code={"sysctl\n KERN_PROCARGS2"} color={theme.amber} />
+        <Arrow delay={s(10.1)} />
+        <Node delay={s(10.5)} title="We show it beside the pop-up" code="the Ward panel (Fortress HUD)" color={theme.violet} />
       </div>
 
       <div style={{ position: "absolute", left: 90, right: 90, top: 640 }}>
-        <Reveal delay={s(12)}>
+        <Reveal delay={s(11.2)}>
           <div style={{ fontFamily: theme.fontSans, fontSize: 30, color: theme.textDim, marginBottom: 18 }}>
             What we never do
           </div>
         </Reveal>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18 }}>
           {["System hacks (kernel extensions)", "Turn off protections (SIP)", "Special Apple access", "Security bypasses"].map((t, i) => (
-            <Reveal key={t} delay={s(13 + i * 0.9)}>
+            <Reveal key={t} delay={s([12.9, 14.5, 16.1, 17][i])}>
               <Card border={theme.crimson} style={{ textAlign: "center", padding: 22 }}>
                 <Badge size={26}>No</Badge>
                 <div style={{ fontSize: 30, marginTop: 14 }}>{t}</div>

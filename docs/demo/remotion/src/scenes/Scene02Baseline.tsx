@@ -33,7 +33,7 @@ export const Scene02Baseline: React.FC<{ frames: number }> = ({ frames }) => {
         />
       </div>
       <div style={{ position: "absolute", right: 80, top: 210, width: 600, display: "grid", gap: 22 }}>
-        <Reveal delay={s(2.3)} from="right">
+        <Reveal delay={s(2.85)} from="right">
           <Card>
             <div style={{ fontSize: 24, color: theme.textDim, marginBottom: 10 }}>Your Mac tells you</div>
             <Mono size={26} color={theme.text}>
@@ -41,7 +41,7 @@ export const Scene02Baseline: React.FC<{ frames: number }> = ({ frames }) => {
             </Mono>
           </Card>
         </Reveal>
-        <Reveal delay={s(6.5)} from="right">
+        <Reveal delay={s(7.2)} from="right">
           <Card border={theme.crimson}>
             <div style={{ fontSize: 24, color: theme.textDim, marginBottom: 14 }}>It does not tell you</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
@@ -52,7 +52,7 @@ export const Scene02Baseline: React.FC<{ frames: number }> = ({ frames }) => {
             </div>
           </Card>
         </Reveal>
-        <Reveal delay={s(8.1)} from="right">
+        <Reveal delay={s(8.5)} from="right">
           <Card border={theme.amber}>
             <div style={{ fontSize: 30, lineHeight: 1.3 }}>
               Harmless listing, or a script copying files out? <b style={{ color: theme.amber }}>You can&rsquo;t tell.</b>
@@ -60,7 +60,7 @@ export const Scene02Baseline: React.FC<{ frames: number }> = ({ frames }) => {
           </Card>
         </Reveal>
       </div>
-      <Caption delay={s(12.6)}>Allow or Don&rsquo;t Allow, and hope.</Caption>
+      <Caption delay={s(13.2)}>Allow or Don&rsquo;t Allow, and hope.</Caption>
     </AbsoluteFill>
   );
 };
