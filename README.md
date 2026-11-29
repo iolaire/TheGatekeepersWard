@@ -4,6 +4,10 @@
 
 **Kiroween 2026 Hackathon Entry** — iolaire & Dharshaneshwaran
 
+**Demo video:** <https://youtu.be/1EMG6NQ29YA>
+
+**Submission repository:** <https://github.com/iolaire/TheGatekeepersWard/tree/Kiroween2026> (branch `Kiroween2026`)
+
 ---
 
 ## The Elevator Pitch
@@ -95,7 +99,9 @@ The Executed Command is less readable here. The agent ran a `swift -e` one-liner
 
 ### Demo video
 
-A scripted draft (about 2:47) built from the real captures above lives in [docs/demo/remotion/](docs/demo/remotion/). The timed narration is in [VOICEOVER.md](docs/demo/remotion/VOICEOVER.md), and the folder README explains how to render it and swap in a final recording.
+**Watch the demo (2:59): <https://youtu.be/1EMG6NQ29YA>**
+
+The video is built from the real captures above with human narration. Its Remotion source is in [docs/demo/remotion/](docs/demo/remotion/). The timed narration is in [VOICEOVER.md](docs/demo/remotion/VOICEOVER.md), and the folder README explains how to render it.
 
 *Third-party product names (DeepSeek Harness, Qoder) and Apple's macOS prompts appear in these captures only to show Gatekeeper's Ward working with them. No affiliation or endorsement is claimed. See [docs/ai-asset-licensing.md](docs/ai-asset-licensing.md#third-party-names-and-captures).*
 
@@ -224,7 +230,7 @@ docs/               Planning, architecture, devlog
 > Requires the Swift toolchain with Swift 6 (Xcode 16+ or matching Command Line Tools) and macOS 13+.
 
 ```bash
-git clone https://github.com/iolaire/TheGatekeepersWard.git
+git clone -b Kiroween2026 https://github.com/iolaire/TheGatekeepersWard.git
 cd TheGatekeepersWard
 swift build          # builds the GatekeepersWard library and WardTrigger CLI
 swift test           # 169 tests incl. property-based suites

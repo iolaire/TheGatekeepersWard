@@ -73,6 +73,6 @@ Everyday language first: the narration explains the idea in everyday terms (pop-
 - **ID:** `scene-05-outro`
 - **Timecode:** 2:39-2:58 (voice 18.7 s)
 - **Impact point:** Open source, built with Kiro, and the closing line.
-- **Visual cues:** Gate-and-spirits art, Kiro badges (spec-driven development, agent hooks, property-based testing), repo link placeholder, "The commands behind a pop-up, finally visible.", then the tagline.
+- **Visual cues:** Gate-and-spirits art, Kiro badges (spec-driven development, agent hooks, property-based testing), the repo link (github.com/iolaire/TheGatekeepersWard/tree/Kiroween2026), "The commands behind a pop-up, finally visible.", then the tagline.
 
 > We built Gatekeeper's Ward for Kiroween 2026 with Kiro, using specs, hooks, and property based testing. It is open source. Now the commands behind a permission pop-up are visible. Gatekeeper's Ward. Know who knocks before you drop the castle gate.

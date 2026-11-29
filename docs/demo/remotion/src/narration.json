@@ -53,6 +53,6 @@
     "title": "Outro and Kiro Wrap-Up",
     "text": "We built Gatekeeper's Ward for Kiroween 2026 with Kiro, using specs, hooks, and property based testing. It is open source. Now the commands behind a permission pop-up are visible. Gatekeeper's Ward. Know who knocks before you drop the castle gate.",
     "impact": "Open source, built with Kiro, and the closing line.",
-    "visual": "Gate-and-spirits art, Kiro badges (spec-driven development, agent hooks, property-based testing), repo link placeholder, \"The commands behind a pop-up, finally visible.\", then the tagline."
+    "visual": "Gate-and-spirits art, Kiro badges (spec-driven development, agent hooks, property-based testing), the repo link (github.com/iolaire/TheGatekeepersWard/tree/Kiroween2026), \"The commands behind a pop-up, finally visible.\", then the tagline."
   }
 ]

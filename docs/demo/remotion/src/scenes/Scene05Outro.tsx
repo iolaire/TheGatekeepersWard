@@ -25,7 +25,7 @@ export const Scene05Outro: React.FC<{ frames: number }> = ({ frames }) => {
         </Reveal>
         <Reveal delay={s(8.9)} style={{ display: "flex", justifyContent: "center", marginTop: 44 }}>
           <Mono size={32} color={theme.text}>
-            github.com/iolaire/TheGatekeepersWard
+            github.com/iolaire/TheGatekeepersWard/tree/Kiroween2026
           </Mono>
         </Reveal>
         <Reveal delay={s(9.2)} style={{ marginTop: 20 }}>
