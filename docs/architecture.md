@@ -76,6 +76,7 @@ let snapshot = await ProcessInspector.shared.snapshot(pid: 14582)
 Listens for macOS TCC permission challenge events using the unified log.
 
 - **`TCCWatcher`** — an actor that runs `/usr/bin/log stream` as a background subprocess for `subsystem == "com.apple.TCC"` and publishes `.prompt` and `.resolved` events on an `AsyncStream`. It restarts the subprocess with backoff (2 s, doubling to 60 s) and logs its stderr
+- **Tested on** macOS 27.0.1 and 27.2.1 (macOS 27 "Golden Gate"), where the `AUTHREQ_*` wording applies
 - **`LineBuffer`** — rebuilds whole lines from stdout chunks of any size
 - **`TCCEventParser`** (`extractTCCEvent`) — decodes the NDJSON line and falls back to regex on `eventMessage`. Defines `TCCEvent` (service key, client PID, responsible PID) and `TCCService`. Handles the Ventura and Sonoma wordings plus the macOS 27 `AUTHREQ_*` wording
 - **`TCCRequestCorrelator`** — on macOS 27 the prompt line names only the responsible app, while the child that is asking appears in an earlier `AUTHREQ_ATTRIBUTION` line with the same `msgID`. The correlator joins them so the HUD shows the child

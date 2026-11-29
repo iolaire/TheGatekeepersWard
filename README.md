@@ -160,6 +160,7 @@ If the process has already exited, the HUD shows partial information with a note
 
 ### Known limits
 - **Only `tccd` prompts are covered.** The Ward reads the `com.apple.TCC` log stream. Prompts raised elsewhere in macOS do not appear there. Chrome's "find devices on local networks" prompt is one: the networking stack raises it, and no `tccd` line is written, so there is no HUD for it. Camera, Microphone, Contacts, Documents, Screen Recording, Bluetooth, Input Monitoring, Accessibility, Full Disk Access and the other `tccd` services are covered.
+- **Tested on two macOS releases:** 27.0.1 and 27.2.1 (macOS 27 "Golden Gate"). Older releases are covered by the parser's Ventura and Sonoma wordings but have not been run live.
 - **HUD placement** relies on macOS 27.x window owner and layer names, and uses the main display, so on a multi-display Mac it can land on a different screen from Apple's dialog.
 
 ### Agent-agnostic, at the OS boundary

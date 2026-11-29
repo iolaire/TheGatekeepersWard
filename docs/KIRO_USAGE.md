@@ -22,7 +22,7 @@ Day-by-day notes, including failures, are in [devlog.md](devlog.md).
 We used more than one Kiro surface, for different jobs.
 
 - **Kiro IDE** is where specs, steering and hooks live and run. The hooks in `.kiro/hooks/` load and fire in the IDE: the security guard (before a write) and the spec-first nudge (on each prompt) both fired while we produced the submission review. Devlog bylines read "pairing with Kiro".
-- **Kiro CLI** was a second host and a test subject. The Ward was verified live on macOS 27.0.1 "from a Kiro CLI session in Zed" (devlog 2026-11-08). That check mattered because the app has to attribute a permission prompt to a child process started by an agent. `scripts/hooks/guard-security-boundaries.py` is the CLI form of the IDE security guard.
+- **Kiro CLI** was a second host and a test subject. The Ward was verified live on macOS 27.0.1 (and later also tested on 27.2.1, "Golden Gate") "from a Kiro CLI session in Zed" (devlog 2026-11-08). That check mattered because the app has to attribute a permission prompt to a child process started by an agent. `scripts/hooks/guard-security-boundaries.py` is the CLI form of the IDE security guard.
 - **Kiro Crew** was used for the demo video work. The Remotion draft, voice-over timing and narrative rewrite (devlog 2026-11-23, bylines "pairing with KiroCrew") were done there.
 - **Kiro Web**: no use is recorded in the repo.
 
@@ -105,7 +105,7 @@ Third-party tooling outside Kiro: Hypothesis and pytest (Python tests), the Pyth
 
 - **macOS 27 changed the TCC log shape.** The prompt line names only the responsible app, and the child's PID is in an earlier attribution line. We added `TCCRequestCorrelator` and a new parser pattern (devlog 2026-11-08).
 - **First live test, four fixes.** The menu bar icon was too fine at real size, the alert pulse needed redesign, the command box cut off at two lines, and service keys meant nothing to people. Each became a spec task (devlog 2026-11-10).
-- **A measurement we could not take.** The TCC snapshot design assumed a per-user TCC database. On macOS 27.2.1 it does not exist, so the design was changed and the finding recorded (devlog 2026-11-22).
+- **A measurement we could not take.** The TCC snapshot design assumed a per-user TCC database. On macOS 27.2.1 ("Golden Gate") it does not exist, so the design was changed and the finding recorded (devlog 2026-11-22).
 - **A capture scenario that raised no prompt.** `ls` on a single file and on `~/.aws` do not trigger TCC, so the risk-tag scenario was rebuilt around `wc -c` on a file in a protected folder (devlog 2026-11-23 13:05 UTC).
 - **Hook format.** Our first hook files used a custom schema the IDE did not load. We rewrote them and later standardized them again (see the note under Agent hooks).
 - **Scoring loop.** The review prompt was re-run after each milestone, and the score history in git is the record of what was missing at each point.

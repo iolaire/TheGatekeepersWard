@@ -3,6 +3,12 @@
 Running notes from the build. Newest entries at the top.
 
 ---
+## 2026-11-29 (14:30 UTC) — Tested on macOS 27.0.1 and 27.2.1 ("Golden Gate")
+
+- The Ward was first verified live on macOS 27.0.1 and has now also been tested on macOS 27 "Golden Gate", version 27.2.1. It has been run on more than one macOS release.
+- Recorded in the README known limits, `docs/architecture.md` and `docs/KIRO_USAGE.md`.
+
+---
 ## 2026-11-26 (15:05 UTC) — Day 22: Chrome's local network prompt, and seven more TCC services
 **iolaire (pairing with Kiro)**
 The Ward did not show a HUD for Chrome's "Allow “Google Chrome” to find devices on local networks?" prompt. With the prompt on screen (Chrome PID 95266), the unified log was searched for "local network" and `kTCCServiceLocalNetwork`, and the networking daemons (`mDNSResponder`, `nehelper`, `networkserviceproxy`, `symptomsd`) were checked for Chrome. Nothing matched. Local network permission is enforced by the networking stack, not `tccd`, so the `com.apple.TCC` stream the watcher reads never carries it. Which process does log it was not found, and Little Snitch was installed on this Mac, so its log may differ from a stock system. It stays out of scope, to be listed as a known limit in the README.
