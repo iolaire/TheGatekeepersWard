@@ -3,6 +3,15 @@
 Running notes from the build. Newest entries at the top.
 
 ---
+## 2026-11-30 (18:08 UTC) — Day 26: Submission review, Devpost copy, README cleanup, seeded test
+**iolaire (pairing with Kiro)**
+Re-ran the hackathon review (`docs/HACKATHON_REVIEW.md`, now 39/50, up from 37) and worked through its cheap items.
+- **Review findings.** `swift build` and 169 tests pass. The YouTube video is public and 179 s, one second under the limit. The `origin/Kiroween2026` branch is one commit behind `main` (it lacks the commit that adds the video link), and the README Quick Start clones that branch. Not yet fixed.
+- **Devpost copy.** Saved as `docs/devpost.md`. The DeepSeek example path is shortened to `~/Desktop`.
+- **README.** New "First run on a clean Mac" section. The before/after tables no longer show personal paths (`~`, "project folder"), with a note that the original captures keep the full values. The Qoder note now says why the command reads as `swift-frontend -interpret`. That explanation is our reading of the capture, not something we verified.
+- **Seeded test.** `tooShortBufferReturnsNil` in `ParseProcArgsBufferTests.swift` used `UInt8.random` without a generator. It now uses `SeededRNG(seed: 0x5107_B0F1)`, so a failure can be replayed. The suite's 6 tests pass.
+- **Hook note.** The security-boundary guard fired on each write here, including Markdown files, and had nothing to flag. It is scoped to Swift, plist, entitlements and script files, so it can be ignored for docs.
+---
 ## 2026-11-29 (14:30 UTC) — Tested on macOS 27.0.1 and 27.2.1 ("Golden Gate")
 
 - The Ward was first verified live on macOS 27.0.1 and has now also been tested on macOS 27 "Golden Gate", version 27.2.1. It has been run on more than one macOS release.

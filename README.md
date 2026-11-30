@@ -76,16 +76,16 @@ A real capture of DeepSeek Harness asking for the Desktop folder. Same prompt, s
 | Message | `"DeepSeek Harness" would like to access files in your Desktop folder.` | Same Apple dialog, plus the Fortress HUD ("Spirit Paused at the Gate") |
 | TCC scope | Not shown | `kTCCServiceSystemPolicyDesktopFolder` (target: `Desktop Vault`) |
 | Process lineage | Not shown | `DeepSeek Harness (PID 40189)` → `DeepSeek Harness (PID 40723)` → `bash (PID 45203)` → `ls (PID 45204)` |
-| Command | Not shown | `$ ls -1 /Users/iolaire/Desktop` |
-| Working directory | Not shown | `/Volumes/Gold/Vegrún` |
+| Command | Not shown | `$ ls -1 ~/Desktop` |
+| Working directory | Not shown | The agent's project folder |
 | Can the user tell a safe listing from a delete or exfiltration? | No | Yes, from the exact command |
 | Who decides | The user, via Apple's dialog | The user, via Apple's dialog (the HUD says "Answer in Apple's dialog") |
 
-Original captures, flow recordings and manifests are in [docs/demo/assets/deepseek-harness/](docs/demo/assets/deepseek-harness/).
+Home-folder and project paths in this table are shortened (`~`, "project folder"). The original captures, flow recordings and manifests, with the full values, are in [docs/demo/assets/deepseek-harness/](docs/demo/assets/deepseek-harness/).
 
 **A risky command: the same prompt, a different command**
 
-The prompt on the left is identical to the benign `ls` case above, but this time the agent ran `wc -c /Users/iolaire/Documents/temp_ai/vegurn/.env.prod.example` against the Documents folder. The HUD flags the path as a **CREDENTIAL FILE** ("Usually holds passwords or API keys"), marks the spirit "Suspicious Spirit at the Gate", and highlights the path in the command in Mischief Crimson. The command prints only a byte count, and the file is a `.example` template, so no secrets were involved.
+The prompt on the left is identical to the benign `ls` case above, but this time the agent ran `wc -c ~/Documents/<project>/.env.prod.example` against the Documents folder. The HUD flags the path as a **CREDENTIAL FILE** ("Usually holds passwords or API keys"), marks the spirit "Suspicious Spirit at the Gate", and highlights the path in the command in Mischief Crimson. The command prints only a byte count, and the file is a `.example` template, so no secrets were involved.
 
 ![Apple's Documents folder prompt beside the Fortress HUD showing a CREDENTIAL FILE risk tag and the .env.prod.example path highlighted in the executed command](docs/demo/assets/deepseek-harness/ward_deepseek_harness_env_file_pair.png)
 
@@ -95,7 +95,7 @@ Apple's dialog alone reads the same for this command and for a harmless one. The
 
 ![Apple's Microphone prompt for Qoder beside the Fortress HUD showing kTCCServiceMicrophone and the lineage Qoder, zsh, swift-frontend](docs/demo/assets/qoder/ward_qoder_microphone_pair.png)
 
-The Executed Command is less readable here. The agent ran a `swift -e` one-liner, so the HUD shows the compiler process (`swift-frontend -interpret …`) rather than the original command. The lineage still makes the source clear: `Qoder (PID 44386)` → `Qoder (PID 44767)` → `zsh (PID 63090)` → `swift-frontend (PID 63093)`, started from `/Volumes/Gold/Kiroween2026/TheGatekeepersWard`. Captures are in [docs/demo/assets/qoder/](docs/demo/assets/qoder/).
+The Executed Command is less readable here. The agent ran a `swift -e` one-liner, so the HUD shows the compiler process (`swift-frontend -interpret …`) rather than the original command, because `swift -e` hands the code to the compiler as an in-memory script. The lineage still makes the source clear: `Qoder (PID 44386)` → `Qoder (PID 44767)` → `zsh (PID 63090)` → `swift-frontend (PID 63093)`, started from the project folder. Captures are in [docs/demo/assets/qoder/](docs/demo/assets/qoder/).
 
 ### Demo video
 
@@ -236,6 +236,16 @@ swift build          # builds the GatekeepersWard library and WardTrigger CLI
 swift test           # 169 tests incl. property-based suites
 scripts/run_ward.sh  # builds and launches the menu bar app (stop: scripts/run_ward.sh --stop)
 ```
+
+### First run on a clean Mac
+
+1. **Install the toolchain.** Xcode 16 or newer, or the matching Command Line Tools (`xcode-select --install`). Check with `swift --version`: it must report Swift 6.
+2. **Build and launch.** `scripts/run_ward.sh` builds the package, wraps it in `.build/GatekeepersWard.app`, signs it ad hoc and opens it. No Dock icon appears. Look for the ghost in the menu bar.
+3. **Check the ghost.** An idle ghost means the Ward is watching. A red badge and the tooltip "Not watching for prompts" mean it cannot read the system log; it retries on its own. The menu lists the last ten requests, with "Clear History" and "Quit".
+4. **Trigger a prompt.** Run the `touch` and `run_ward_trigger.sh` commands below. macOS shows its Documents-folder dialog for WardTrigger, and the Fortress HUD appears beside it. Answer in Apple's dialog; the HUD has no buttons.
+5. **Reset.** `scripts/reset_ward_trigger.sh` re-arms the first-prompt state so you can run it again. `scripts/run_ward.sh --stop` quits the app.
+
+The Ward asks for no permissions of its own. It needs no Screen Recording, Accessibility or Full Disk Access.
 
 **Trigger a real TCC prompt** (attributed to WardTrigger's own bundle ID —
 never launched as a terminal child, or macOS attributes the decision to the

@@ -42,8 +42,9 @@ struct ParseProcArgsBufferTests {
 
     @Test("Buffers shorter than the 4-byte argc header return nil")
     func tooShortBufferReturnsNil() {
+        var rng = SeededRNG(seed: 0x5107_B0F1)
         for length in 0..<4 {
-            let buffer = (0..<length).map { _ in UInt8.random(in: 0...255) }
+            let buffer = (0..<length).map { _ in UInt8.random(in: 0...255, using: &rng) }
             #expect(parseProcArgsBuffer(buffer) == nil, "length \(length) must be rejected")
         }
     }
