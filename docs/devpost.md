@@ -10,7 +10,7 @@ Iolaire McFadden (Team Representative) · Dharshaneshwaran D
 |---|---|
 | Repository | https://github.com/iolaire/TheGatekeepersWard/tree/Kiroween2026 (branch `Kiroween2026`, public, Apache 2.0) |
 | Demo video | https://youtu.be/1EMG6NQ29YA (2:59) |
-| Platform | macOS 13+ target; tested on macOS 27.0.1 and 27.2.1 ("Golden Gate") |
+| Platform | macOS 13+ target; verified on macOS 27.0.1 and 27.2.1 ("Golden Gate") |
 
 ## Elevator pitch
 
@@ -80,7 +80,7 @@ Swift 6 in strict-concurrency mode, SwiftUI and AppKit, Darwin system calls, the
 
 ## How we used Kiro
 
-The full write-up, with a file or commit behind each claim, is in `docs/KIRO_USAGE.md`. The day-by-day record, including failures, is in `docs/devlog.md`.
+The full write-up, with a file or commit behind each claim, is at https://github.com/iolaire/TheGatekeepersWard/blob/main/docs/KIRO_USAGE.md. The day-by-day record, including failures, is at https://github.com/iolaire/TheGatekeepersWard/blob/main/docs/devlog.md.
 
 ### Kiro IDE, CLI and Crew
 
@@ -193,7 +193,7 @@ We review each other's branches and merge them with `--no-ff`, so each person's 
 
 ## Try it
 
-Requires macOS 13+ and a Swift 6 toolchain (Xcode 16 or matching Command Line Tools).
+Requires macOS 13+ (verified on macOS 27.0.1 and 27.2.1) and a Swift 6 toolchain (Xcode 16 or matching Command Line Tools).
 
 ```bash
 git clone -b Kiroween2026 https://github.com/iolaire/TheGatekeepersWard.git

@@ -58,11 +58,23 @@ One note on format: the devlog entry of 2026-11-23 03:30 UTC describes convertin
 - `hud-plain-language-copy` is a clean example. The spec (`a63efa2`) was written before the code (`e17fdc1`, `2c548c5`). It set a height budget the HUD must stay under, and the task list records the measured heights.
 - `permission-capture-framework` (109 tasks) kept a large, risky piece of work (it snapshots and restores TCC state) bounded by a single-file rule and property tests.
 
-**Versus vibe coding.** We did not run a controlled comparison, so this is an observation, not a measurement. The core runtime (`TCCWatcher`, `ProcessInspector`, the HUD and the menu bar) was built first on a `dev` branch without a spec. The `ward-app` spec was written afterward and says so in its introduction ("written retroactively"). Reviewing that code against its own spec produced 11 follow-ups (prompt tracking by `msgID`, restart backoff, a visible "not watching" state, non-blocking shutdown and others). 7 are done and 4 are deferred, with reasons in `.kiro/specs/ward-app/tasks.md`. Work that started from a spec arrived with its acceptance criteria and tests already written. Unspecced work needed a review pass to find what was missing. The cost of a spec is the writing time up front, and for small UI tweaks we skipped it.
+**Versus vibe coding.** We did not run a controlled comparison, so this is an observation, not a measurement. The core runtime (`TCCWatcher`, `ProcessInspector`, the HUD and the menu bar) was built first on a `dev` branch without a spec. The `ward-app` spec was written afterward and says so in its introduction ("written retroactively"). Reviewing that code against its own spec produced 11 follow-ups (prompt tracking by `msgID`, restart backoff, a visible "not watching" state, non-blocking shutdown and others). 7 are done and 4 are deferred, with reasons in `.kiro/specs/ward-app/tasks.md`. Work that started from a spec arrived with its acceptance criteria and tests already written. Unspecced work needed a review pass to find what was missing. The cost of a spec is the writing time up front, and for small UI tweaks we skipped it. Commit `f813bd2` (seven more TCC services, found after Chrome's prompts showed "Unknown Vault") is a second example: it got no new spec, only an amendment to the `ward-app` design and the steering file, and it added no new tests. It was fast, and it is also the change in the repo with the least recorded acceptance criteria.
 
 ## Steering
 
 **Files.** `project.md` (always on), seven auto-included files (`darwin-c-interop`, `log-stream-parsing`, `macos-security-boundaries`, `swift-coding-standards`, `swift-memory-safety`, `swiftui-hud-design`, `testing-strategy`), and one manual file (`darwin-mcp-usage`).
+
+| File | Inclusion mode | Why |
+|---|---|---|
+| `project.md` | always (no `inclusion` key) | Lore, palette, tech stack and standards apply to every task |
+| `darwin-c-interop.md` | `auto` | Only needed when touching `sysctl`, `proc_pidinfo` or other C calls |
+| `swift-memory-safety.md` | `auto` | Only needed for raw-pointer and `KERN_PROCARGS2` parser work |
+| `log-stream-parsing.md` | `auto` | Only needed for `TCCWatcher` and `TCCEvent` work |
+| `macos-security-boundaries.md` | `auto` | Read before adding any capability, permission or system API call |
+| `swift-coding-standards.md` | `auto` | Read before writing any Swift file |
+| `swiftui-hud-design.md` | `auto` | Only needed for `HUD/`, `MenuBar/` and `Resources/` work |
+| `testing-strategy.md` | `auto` | Only needed when writing or changing tests |
+| `darwin-mcp-usage.md` | `manual` | Pulled in on request when using the Darwin/TCC MCP server |
 
 **Strategy.** Every steering rule that a machine can check is paired with a check:
 
@@ -93,7 +105,7 @@ This mattered because the project's core code is C-level interop, where a wrong 
 
 **What it caught.** The clearest catches came from Hypothesis on the capture framework (devlog 2026-11-22 21:55 UTC). `INSERT OR REPLACE` silently replaced stored NULLs with column defaults. `cell_literal` mishandled empty blobs, empty text and int64 limits. The service-prefix mapping could double the `kTCCService` prefix.
 
-**Limits.** The Swift tests use a hand-written seeded random generator. They do not shrink failing inputs, and one short-buffer test (`tooShortBufferReturnsNil`) is unseeded. For the two Swift parsers, the devlog does not record a bug that property testing found. Their value so far is a guarantee that arbitrary bytes and strings cannot crash the inspector or the log pipeline.
+**Limits.** The Swift tests use a hand-written seeded random generator. They do not shrink failing inputs, so a failing case is reported as the raw input. Every generator now takes a seed, so a failure reproduces. For the two Swift parsers, the devlog does not record a bug that property testing found. Their value so far is a guarantee that arbitrary bytes and strings cannot crash the inspector or the log pipeline.
 
 ## Kiro powers and third-party tools
 

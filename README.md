@@ -7,6 +7,8 @@
 **Demo video:** <https://youtu.be/1EMG6NQ29YA>
 
 **Submission repository:** <https://github.com/iolaire/TheGatekeepersWard/tree/Kiroween2026> (branch `Kiroween2026`)
+**Blog post:** <https://dev.to/dharshaneshwaran/who-is-knocking-building-gatekeepers-ward-a-macos-hud-that-explains-tcc-prompts-with-kiro-45be>
+**Social post:** <https://x.com/Dharshanshwaran/status/2128053304299233462>
 
 ---
 
@@ -203,7 +205,7 @@ For Kiroween 2026 — a **Frankenstein** entry. We resurrect 20-year-old POSIX A
 
 ## Tech Stack
 
-- **Swift 6** (Swift 6 language mode, strict concurrency) — native macOS app, menu bar utility (macOS 13+ minimum)
+- **Swift 6** (Swift 6 language mode, strict concurrency) — native macOS app, menu bar utility (macOS 13+ minimum; verified on macOS 27.0.1 and 27.2.1)
 - **SwiftUI + AppKit** — gothic Fortress HUD (`NSPanel`) and menu bar (`NSStatusItem`)
 - **Darwin / POSIX** — `sysctl KERN_PROCARGS2` for process inspection; `proc_pidinfo` for working directory
 - **Unified Log** — `log stream` NDJSON listener watching `com.apple.TCC`
@@ -227,7 +229,7 @@ docs/               Planning, architecture, devlog
 
 ## Quick Start
 
-> Requires the Swift toolchain with Swift 6 (Xcode 16+ or matching Command Line Tools) and macOS 13+.
+> Requires the Swift toolchain with Swift 6 (Xcode 16+ or matching Command Line Tools) and macOS 13+ (verified on macOS 27.0.1 and 27.2.1).
 
 ```bash
 git clone -b Kiroween2026 https://github.com/iolaire/TheGatekeepersWard.git
